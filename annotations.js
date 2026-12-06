@@ -1,0 +1,3 @@
+export const grades={blue:['絶対手','#2563eb'],green:['好手','#16a34a'],yellow:['疑問手','#b58a00'],red:['悪手','#dc2626'],none:['評価なし','#85858a'],unknown:['未確認','#85858a']};
+export function grade(records,map){if(!records?.length)return 'unknown';const types=new Set(records.map(r=>map[r.raw.join(',')]||'unknown'));return types.size===1?[...types][0]:'unknown'}
+export function ordered(moves,records,map,sort,filter){let g=u=>grade(records[u],map),has=u=>records[u]?.some(r=>r.after.length),rank=['blue','green','none','unknown','yellow','red'];let a=moves.filter(u=>filter==='all'||filter==='comments'&&has(u)||filter===g(u));if(sort==='grade')a.sort((x,y)=>rank.indexOf(g(x))-rank.indexOf(g(y)));if(sort==='comments')a.sort((x,y)=>Number(!!has(y))-Number(!!has(x)));return a}
